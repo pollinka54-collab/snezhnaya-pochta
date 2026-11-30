@@ -140,7 +140,34 @@ function refresh(){
  $('#progress').textContent='Собрано звёзд: '+stars.size+' из 31';
  [...grid.children].forEach((b,i)=>{const n=i+1;b.classList.toggle('active',n===limit);b.classList.toggle('done',stars.has(n));b.setAttribute('aria-label',n+' декабря, '+(n>limit?'письмо в пути':stars.has(n)?'звезда получена':'письмо доставлено'));});
 }
+let flightTimer=0;
+const flight=document.querySelector('#snow-flight');
+const skipFlight=document.querySelector('#skip-flight');
+function finishFlight(){
+  clearTimeout(flightTimer);
+  const wasFocused=document.activeElement===skipFlight;
+  flight.hidden=true;
+  letter.hidden=false;
+  modal.classList.remove('in-flight');
+  modal.setAttribute('aria-labelledby','title');
+  modal.removeAttribute('aria-label');
+  if(wasFocused&&modal.open)modal.querySelector('.close').focus({preventScroll:true});
+}
 function show(n){
+  const entering=!modal.open;
+  finishFlight();
+  renderLetter(n);
+  if(!entering||!decorationsMoving||reduced.matches)return;
+  letter.hidden=true;
+  flight.hidden=false;
+  modal.classList.add('in-flight');
+  modal.removeAttribute('aria-labelledby');
+  modal.setAttribute('aria-label','Снежинка летит к письму');
+  skipFlight.focus({preventScroll:true});
+  flightTimer=setTimeout(finishFlight,1800);
+}
+skipFlight.onclick=finishFlight;
+function renderLetter(n){
  stopVoice();shown=n;letter.replaceChildren();if(!modal.open)modal.showModal();
  if(n===0){
   add('p','Дед Мороз и Снегурочка','date');heading(named('Добро пожаловать на почту!'));voicePlayer(0);
@@ -161,7 +188,7 @@ function show(n){
 }
 days.forEach((_,i)=>{const b=document.createElement('button');b.className='stamp';b.textContent=i+1;b.onclick=()=>show(i+1);grid.append(b);});
 $('#today').onclick=()=>show(unlocked());$('.close').onclick=()=>modal.close();
-modal.onclose=()=>{stopVoice();shown=null;};modal.onclick=e=>{if(e.target!==modal)return;const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();};
+modal.onclose=()=>{finishFlight();stopVoice();shown=null;};modal.onclick=e=>{if(e.target!==modal)return;const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();};
 let last=unlocked();function clock(){refresh();const now=unlocked();if(now!==last&&shown>0)show(shown);last=now;}
 window.addEventListener('focus',clock);window.addEventListener('storage',()=>{stars=readStars();refresh();if(shown>0)show(shown);});setInterval(clock,15000);refresh();
 const film=$('#film'),motion=$('#motion'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -172,6 +199,7 @@ const house = document.querySelector('.terem');
 const weather = document.querySelector('#weather');
 let decorationsMoving = !reduced.matches;
 function setDecorations(moving) {
+  if(!moving)finishFlight();
   decorationsMoving = moving;
   house.toggleAttribute('data-still', !moving);
   house.toggleAttribute('data-play', moving);
