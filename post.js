@@ -136,7 +136,7 @@ function heading(value){add('h2',value).id='title';}
 function refresh(){
  const limit=unlocked();
  $('#today').textContent=limit?'Открыть письмо дня':'Открыть приветствие';
- $('#hint').textContent=limit===0?'Почта откроется 1 декабря по Москве. А в приветствии уже можно поиграть.':limit===31?'Все письма доставлены. Выбирай любое!':'Можно открыть письма с 1 по '+limit+' декабря. Новое приходит в полночь по Москве.';
+ $('#hint').textContent=limit===0?'Нажми на окошко с числом. Первое письмо придёт 1 декабря по Москве.':limit===31?'Все письма доставлены. Нажимай на окошки и на дверь с числом 31!':'Открывай окошки с 1 по '+limit+' декабря. Новое приходит в полночь по Москве.';
  $('#progress').textContent='Собрано звёзд: '+stars.size+' из 31';
  [...grid.children].forEach((b,i)=>{const n=i+1;b.classList.toggle('active',n===limit);b.classList.toggle('done',stars.has(n));b.setAttribute('aria-label',n+' декабря, '+(n>limit?'письмо в пути':stars.has(n)?'звезда получена':'письмо доставлено'));});
 }
