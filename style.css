@@ -17,3 +17,21 @@
 .terem .stamp:last-child:before{inset:24% 20% 16%;border:1px solid #e3bd7c;border-radius:40%;background:#823347;box-shadow:0 2px 3px #452b2a70}
 .terem .stamp:last-child.active:before{box-shadow:0 0 12px #ffdf85}
 @media(max-width:560px){.terem #grid{grid-template-columns:repeat(5,minmax(0,1fr))}.terem .stamp{height:max(45px,10cqw)}#letters{padding-inline:12px}.terem .stamp:last-child{bottom:5.4%}}
+
+/* Painted winter decorations are separate from the interactive windows. */
+.cover{background:radial-gradient(ellipse at 87% 10%,#c5eae0,transparent 56%),radial-gradient(ellipse at 9% 84%,#ffe6be,transparent 55%),#fbf3dd}
+.cover figure{isolation:isolate}.cover figure:before{content:'';position:absolute;z-index:1;right:-2%;top:-6%;width:39%;aspect-ratio:3;background:url(garland.png) center/contain no-repeat;transform:rotate(12deg);pointer-events:none}
+#letters{background:radial-gradient(ellipse at 0% 35%,#d6eee8,transparent 51%),radial-gradient(ellipse at 100% 85%,#e7dff1,transparent 48%),#fff4dc}
+.calendar-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.calendar-tools #hint{margin:8px 0}.calendar-tools button{border:1px solid #71938b;background:#f8fff8;border-radius:18px;padding:8px 13px;color:#25524b;font-size:14px}
+.terem-roof{position:relative;overflow:hidden;isolation:isolate}.eaves{display:flex;align-items:end;position:absolute;bottom:-1%;left:3%;right:3%;pointer-events:none}.eaves img{display:block;width:33.333%;filter:drop-shadow(0 2px 2px #15273080)}
+.bird-route{position:absolute;left:2%;top:12%;width:18%;animation:mail-flight 15s ease-in-out infinite}.post-bird{width:100%;display:block;transform-origin:50% 55%;animation:wingbeat 1.2s ease-in-out infinite alternate}
+@keyframes mail-flight{0%,100%{transform:translate(0,22%) rotate(-6deg)}40%{transform:translate(216%,-18%) rotate(4deg)}68%{transform:translate(325%,24%) rotate(-5deg)}78%{transform:translate(325%,24%) scaleX(-1)}98%{transform:translate(0,22%) scaleX(-1)}}
+@keyframes wingbeat{to{transform:translateY(-3px) rotate(4deg)}}
+.snowfall{position:absolute;inset:-48px 0 0;background-image:radial-gradient(circle at 20% 25%,#fff 1.4px,transparent 2px),radial-gradient(circle at 78% 65%,#fff 1px,transparent 2px);background-size:64px 48px,89px 96px;opacity:.78;animation:powder 8s linear infinite;pointer-events:none}
+@keyframes powder{to{background-position:16px 96px,12px 96px}}
+.eaves:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 9% 49%,#fff9bc 1.3px,transparent 3.4px),radial-gradient(circle at 35% 28%,#fffbd5 1.8px,transparent 4px),radial-gradient(circle at 70% 42%,#ffef9d 1.7px,transparent 4px);background-size:33.333% 100%;animation:warm-lamps 3.8s ease-in-out infinite alternate}
+@keyframes warm-lamps{from{opacity:.22}to{opacity:1}}
+.terem .stamp:nth-child(3n+1){--shutter:#1a6961}.terem .stamp:nth-child(3n+2){--shutter:#973d54}.terem .stamp:nth-child(3n){--shutter:#46578c}
+.terem .stamp:not(:last-child):not(.active):not(.done):before{box-shadow:inset 0 0 0 2px #90633d,-.98cqw .35cqw 0 var(--shutter),.98cqw .35cqw 0 var(--shutter),0 .65cqw 0 #ffe9c5,0 .95cqw .6cqw #15374c80}
+.terem[data-still] *,.terem[data-still] .eaves:after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.terem:not([data-play]) *,.terem:not([data-play]) .eaves:after{animation-play-state:paused}}

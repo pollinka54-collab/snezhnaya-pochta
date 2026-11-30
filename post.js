@@ -167,3 +167,15 @@ const film=$('#film'),motion=$('#motion'),reduced=matchMedia('(prefers-reduced-m
 function play(){film.play().catch(()=>{motion.textContent='Оживить открытку';});}
 film.onplaying=()=>{motion.textContent='Пауза';};film.onpause=()=>{motion.textContent='Оживить открытку';};
 motion.onclick=()=>{if(film.paused)play();else film.pause();};reduced.addEventListener('change',()=>{if(reduced.matches)film.pause();});if(!reduced.matches)play();
+const house = document.querySelector('.terem');
+const weather = document.querySelector('#weather');
+let decorationsMoving = !reduced.matches;
+function setDecorations(moving) {
+  decorationsMoving = moving;
+  house.toggleAttribute('data-still', !moving);
+  house.toggleAttribute('data-play', moving);
+  weather.textContent = moving ? 'Остановить анимацию' : 'Оживить терем';
+}
+weather.onclick = () => setDecorations(!decorationsMoving);
+reduced.addEventListener('change', () => setDecorations(!reduced.matches));
+setDecorations(decorationsMoving);
